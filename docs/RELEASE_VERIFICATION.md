@@ -678,8 +678,9 @@ architecture metadata before running Syft. No target program is executed.
 The collector requires all six package/SBOM/inspection triples and compares
 package and program digests before it creates `dist/release`.
 
-For a reviewed local development package, with Go 1.26.8 and the appropriate read-only
-`dpkg-deb` or `rpm`/`rpm2cpio` inspection tools available:
+To generate an SBOM for a reviewed local development package, build with Go
+1.26.12 and install the appropriate read-only inspection tools (`dpkg-deb`
+or `rpm` and `rpm2cpio`).
 
 ```sh
 TOOLS_DIR=$(mktemp -d)

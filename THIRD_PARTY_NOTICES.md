@@ -4,7 +4,7 @@ NodeRampart's original source code is licensed under MIT. Compiled binaries also
 
 | Module | Version | License |
 | --- | --- | --- |
-| `github.com/dustin/go-humanize` | `v1.0.1` | MIT |
+| `github.com/dustin/go-humanize` | `v1.1.0` | MIT |
 | `github.com/gdamore/encoding` | `v1.0.1` | Apache-2.0 |
 | `github.com/gdamore/tcell/v2` | `v2.13.10` | Apache-2.0 |
 | `github.com/google/uuid` | `v1.6.0` | BSD-3-Clause |
@@ -13,19 +13,19 @@ NodeRampart's original source code is licensed under MIT. Compiled binaries also
 | `github.com/remyoudompheng/bigfft` | `v0.0.0-20230129092748-24d4a6f8daec` | BSD-3-Clause |
 | `github.com/rivo/tview` | `v0.42.0` | MIT |
 | `github.com/rivo/uniseg` | `v0.4.7` | MIT |
-| `golang.org/x/sys` | `v0.49.0` | BSD-3-Clause |
+| `golang.org/x/sys` | `v0.51.0` | BSD-3-Clause |
 | `golang.org/x/term` | `v0.37.0` | BSD-3-Clause |
-| `golang.org/x/text` | `v0.43.0` | BSD-3-Clause |
-| `modernc.org/libc` | `v1.77.1` | BSD-3-Clause |
+| `golang.org/x/text` | `v0.45.0` | BSD-3-Clause |
+| `modernc.org/libc` | `v1.80.1` | BSD-3-Clause |
 | `modernc.org/mathutil` | `v1.7.1` | BSD-3-Clause |
 | `modernc.org/memory` | `v1.12.1` | BSD-3-Clause |
-| `modernc.org/sqlite` | `v1.60.1` | BSD-3-Clause |
+| `modernc.org/sqlite` | `v1.64.0` | BSD-3-Clause |
 
 This inventory lists the modules linked into the command binaries, including the local terminal interface. Test-only and build-tool dependencies are not part of the distributed binaries. Regenerate and review the inventory whenever `go.mod` changes. The original license and applicable patent-grant files for the added terminal modules are bundled unchanged.
 
-SQLite 3.53.4 is public domain; its upstream dedication is bundled unchanged as
+SQLite 3.54.1 is public domain; its upstream dedication is bundled unchanged as
 `third_party/licenses/modernc.org_sqlite_LICENSE-SQLITE`. The
-`modernc.org/sqlite v1.60.1` upstream inventory is bundled as
+`modernc.org/sqlite v1.64.0` upstream inventory is bundled as
 `third_party/licenses/modernc.org_sqlite_LICENSE-3RD-PARTY.md`, including the
 inherited notices for libc components such as musl. Its driver-license link is
 adjusted to the bundled filename; all legal text is retained. That upstream inventory
