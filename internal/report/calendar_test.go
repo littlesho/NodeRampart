@@ -36,8 +36,9 @@ func TestPreviousDayUsesRealCivilDayBoundaries(t *testing.T) {
 	for _, tc := range []struct{ name, zone, now, date, start, end string }{
 		{"missing_midnight_start", "America/Santiago", "2026-09-07T09:00:00-03:00", "2026-09-06", "2026-09-06T04:00:00Z", "2026-09-07T03:00:00Z"},
 		{"missing_midnight_end", "America/Santiago", "2026-09-06T09:00:00-03:00", "2026-09-05", "2026-09-05T04:00:00Z", "2026-09-06T04:00:00Z"},
-		{"repeated_midnight_start", "America/Havana", "2026-11-02T09:00:00-05:00", "2026-11-01", "2026-11-01T04:00:00Z", "2026-11-02T05:00:00Z"},
-		{"repeated_midnight_end", "America/Havana", "2026-11-01T09:00:00-05:00", "2026-10-31", "2026-10-31T04:00:00Z", "2026-11-01T04:00:00Z"},
+		// Havana repeated midnight on 2024-11-03. Cuba canceled the 2026 rollback (tzdb 2026f).
+		{"repeated_midnight_start", "America/Havana", "2024-11-04T09:00:00-05:00", "2024-11-03", "2024-11-03T04:00:00Z", "2024-11-04T05:00:00Z"},
+		{"repeated_midnight_end", "America/Havana", "2024-11-03T09:00:00-05:00", "2024-11-02", "2024-11-02T04:00:00Z", "2024-11-03T04:00:00Z"},
 		{"ordinary_23_hour_day", "America/New_York", "2026-03-09T09:00:00-04:00", "2026-03-08", "2026-03-08T05:00:00Z", "2026-03-09T04:00:00Z"},
 		{"ordinary_25_hour_day", "America/New_York", "2026-11-02T09:00:00-05:00", "2026-11-01", "2026-11-01T04:00:00Z", "2026-11-02T05:00:00Z"},
 		{"month_end_missing_midnight", "Africa/Cairo", "2014-08-01T09:00:00+03:00", "2014-07-31", "2014-07-30T22:00:00Z", "2014-07-31T22:00:00Z"},
@@ -107,9 +108,9 @@ func TestSchedulerNormalizesDSTClockAndKeepsOneArchive(t *testing.T) {
 	for _, tc := range []struct{ name, zone, dailyAt, before, due, again, date string }{
 		{"missing_midnight", "America/Santiago", "00:30", "", "2026-09-06T04:00:00Z", "2026-09-06T05:00:00Z", "2026-09-05"},
 		{"missing_ordinary_hour", "America/New_York", "02:30", "2026-03-08T06:59:59Z", "2026-03-08T07:00:00Z", "2026-03-08T08:00:00Z", "2026-03-07"},
-		{"repeated_midnight", "America/Havana", "00:30", "2026-11-01T04:29:59Z", "2026-11-01T04:30:00Z", "2026-11-01T05:30:00Z", "2026-10-31"},
+		{"repeated_midnight", "America/Havana", "00:30", "2024-11-03T04:29:59Z", "2024-11-03T04:30:00Z", "2024-11-03T05:30:00Z", "2024-11-02"},
 		{"repeated_ordinary_hour", "America/New_York", "01:30", "2026-11-01T05:29:59Z", "2026-11-01T05:30:00Z", "2026-11-01T06:30:00Z", "2026-10-31"},
-		{"restart_during_second_midnight", "America/Havana", "00:30", "", "2026-11-01T05:10:00Z", "2026-11-01T05:30:00Z", "2026-10-31"},
+		{"restart_during_second_midnight", "America/Havana", "00:30", "", "2024-11-03T05:10:00Z", "2024-11-03T05:30:00Z", "2024-11-02"},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			db, err := store.Open(":memory:")
