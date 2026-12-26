@@ -74,7 +74,7 @@ Rules still use `time.LoadLocation` and standard `time/tzdata` fallback; the
 directory supplies names, not another rule engine. Review a supported Go ZIP,
 regenerate sorted entry names, keep `Local` separate, and run the timezone,
 config and console tests before updating. Common city names and Chinese region
-labels are small reviewed tables. The pinned direct dependency `x/text v0.43.0`
+labels are small reviewed tables. The pinned `golang.org/x/text` module
 provides offline CLDR country names in Telegram text. Translation uses local data.
 
 时区目录来自上述 Go ZIP 的完整名称/别名列表，来源摘要和更新方法保存在文件头。
