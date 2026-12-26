@@ -2,10 +2,10 @@
 
 ## Local checks
 
-The current module and dependency graph require **Go 1.26.0 or newer**:
-`go.mod`, `modernc.org/sqlite v1.61.1`, `golang.org/x/sys v0.49.0`, and
-`golang.org/x/text v0.43.0` declare Go 1.26.0. SQLite requires the matching
-`modernc.org/libc v1.79.0`.
+Building from source requires **Go 1.26.0 or newer**. See [go.mod](../go.mod)
+for the pinned versions of `golang.org/x/sys`, `golang.org/x/text`, and
+`modernc.org/sqlite`. Keep `modernc.org/libc` at the version required by
+the selected SQLite driver.
 The source also uses `os.Root`
 (introduced in Go 1.24). CI pins Go 1.26.11 for validation; that tested toolchain
 is not the project's minimum, and it does not prove a Go 1.26.0 runtime test.
