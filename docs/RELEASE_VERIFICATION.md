@@ -407,14 +407,14 @@ packaging/bootstrap/SBOM regressions and pinned `govulncheck@v1.7.0`.
 Secret scanning and seven bounded fuzz targets run separately in the shared
 `.github/workflows/safety.yml` workflow. Both CI and release invoke it for their
 own exact `github.sha`; package jobs and draft creation wait for these results.
-Only the fuzz jobs pin Go 1.27.4, retaining the deadline-cancellation fix in
-[golang/go#75804](https://github.com/golang/go/issues/75804). Ordinary/race tests,
-coverage, Ubuntu builds and release validation use Go 1.26.11; Fedora 43/44
-jobs verify the official upstream Go 1.26.11 archive against the fixed SHA256
-before selecting that compiler, rather than relying on native distro Go package
-update timing. Release inspection requires Go 1.26.11 in all 18 packaged programs.
-The fuzz pin applies to PR/main CI and release safety checks; historical
-alpha.14 bytes retain their original Go 1.26.10 toolchain.
+Only the fuzz jobs pin Go 1.27.5, retaining the deadline-cancellation fix in
+[golang/go#75804](https://github.com/golang/go/issues/75804). Ordinary and race
+tests, coverage, Ubuntu builds and release validation use Go 1.26.12. Fedora
+43/44 jobs verify the upstream Go 1.26.12 archive against its pinned SHA-256
+checksum before installation. Release inspection requires Go 1.26.12 in all
+18 packaged programs built by this workflow. The fuzz pin applies to both CI
+and release safety checks. Published alpha.14 and alpha.16 packages retain
+their original Go 1.26.10 and Go 1.26.11 toolchains, respectively.
 The release validation job verifies the version tag and records full commit and
 commit timestamp once. Packages, SBOM declarations and collection consume that
 same metadata. A local `validate.sh` PASS does not mean the hosted secret/fuzz
